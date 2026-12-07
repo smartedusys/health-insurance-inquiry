@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>استعلام التأمين الصحي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#dff1fd;
+    --ink:#0a2540;
+    --ink-2:#33536e;
+    --ink-3:#6d8ca3;
+    --card:rgba(255,255,255,.78);
+    --card-edge:rgba(255,255,255,.9);
+    --card-shadow:0 18px 44px rgba(2,105,178,.16), 0 3px 12px rgba(2,105,178,.08);
+    --field:#f2f9fe;
+    --field-edge:rgba(2,105,178,.16);
+    --sky:#0284c7;
+    --sky-2:#38bdf8;
+    --sky-3:#7dd3fc;
+    --azure:#2563eb;
+    --red:#e5484d;
+    --btn-ink:#fff;
+    --seg:rgba(2,132,199,.08);
+    --hero-a:#0ea5e9;
+    --hero-b:#2563eb;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#04101f;
+      --ink:#eaf6ff;
+      --ink-2:#a9c8de;
+      --ink-3:#6f93ad;
+      --card:rgba(10,38,64,.72);
+      --card-edge:rgba(125,211,252,.28);
+      --card-shadow:0 18px 44px rgba(0,0,0,.55), 0 3px 12px rgba(0,0,0,.35);
+      --field:rgba(255,255,255,.06);
+      --field-edge:rgba(125,211,252,.22);
+      --seg:rgba(125,211,252,.1);
+      --hero-a:#0369a1;
+      --hero-b:#1e40af;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;font-family:"Cairo",-apple-system,"Segoe UI",Tahoma,sans-serif;
+    color:var(--ink);background:var(--bg);
+    min-height:100dvh;display:flex;flex-direction:column;align-items:center;
+    padding:0 0 calc(18px + env(safe-area-inset-bottom));
+    overflow-x:hidden;position:relative;
+  }
+  /* ---- sky wallpaper ---- */
+  .wall{position:fixed;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(180deg,var(--bg),var(--bg))}
+  .wall i{position:absolute;border-radius:50%;filter:blur(55px);opacity:.7;will-change:transform}
+  .wall .a{width:54vmax;height:54vmax;background:#38bdf8;top:-20vmax;inset-inline-start:-12vmax;animation:drift1 28s ease-in-out infinite alternate}
+  .wall .b{width:46vmax;height:46vmax;background:#60a5fa;bottom:-18vmax;inset-inline-end:-10vmax;animation:drift2 34s ease-in-out infinite alternate}
+  .wall .c{width:28vmax;height:28vmax;background:#bae6fd;top:44%;inset-inline-start:60%;opacity:.65;animation:drift1 40s ease-in-out infinite alternate-reverse}
+  .wall .d{width:20vmax;height:20vmax;background:#93c5fd;bottom:8%;inset-inline-start:2%;opacity:.5;animation:drift2 26s ease-in-out infinite alternate-reverse}
+  @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(4vmax,3vmax) scale(1.12)}}
+  @keyframes drift2{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-3vmax,-4vmax) scale(.96)}}
+  @media (prefers-reduced-motion: reduce){.wall i{animation:none}}
+
+  .phone{width:100%;max-width:430px;display:flex;flex-direction:column}
+
+  /* ---- hero header: full-bleed sky band ---- */
+  header.hero{
+    position:relative;color:#fff;text-align:center;
+    padding:34px 22px 64px;
+    background:linear-gradient(160deg,var(--hero-a) 0%,var(--sky) 45%,var(--hero-b) 100%);
+    border-radius:0 0 38px 38px;
+    box-shadow:0 22px 44px rgba(2,105,178,.35);
+    overflow:hidden;
+  }
+  header.hero::before{ /* soft light arcs over the band */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(420px circle at 85% -10%,rgba(255,255,255,.35),transparent 60%),
+      radial-gradient(300px circle at 8% 110%,rgba(186,230,253,.35),transparent 60%);
+  }
+  header.hero::after{ /* pointer-tracked sheen */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,-20%),rgba(255,255,255,.3),transparent 65%);
+    opacity:0;transition:opacity .35s;
+  }
+  header.hero:hover::after{opacity:1}
+  .appicon{
+    width:78px;height:78px;margin:0 auto 14px;border-radius:24px;
+    background:rgba(255,255,255,.18);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border:1.5px solid rgba(255,255,255,.5);
+    display:grid;place-items:center;color:#fff;position:relative;z-index:1;
+    box-shadow:0 14px 30px rgba(2,60,110,.35), inset 0 1px 1px rgba(255,255,255,.6);
+  }
+  .appicon svg{width:46px;height:46px;filter:drop-shadow(0 2px 4px rgba(0,40,80,.3))}
+  h1{margin:0;font-size:27px;font-weight:900;line-height:1.35;position:relative;z-index:1}
+  .sub{margin:5px 0 0;color:rgba(255,255,255,.88);font-size:14.5px;font-weight:600;line-height:1.75;position:relative;z-index:1}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:7px 14px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);
+    font-size:12.5px;font-weight:700;color:#fff;position:relative;z-index:1;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .badge svg{color:#bae6fd}
+
+  /* ---- cards overlapping the hero ---- */
+  .stack{padding:0 14px;display:flex;flex-direction:column;gap:14px}
+  .card{
+    position:relative;background:var(--card);
+    -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+    border:1px solid var(--card-edge);border-radius:24px;box-shadow:var(--card-shadow);
+  }
+  main.card{margin-top:-42px;padding:22px 20px 20px}
+  section.card{padding:18px 18px 10px}
+
+  label.flabel{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;margin-bottom:10px}
+  label.flabel svg{width:20px;height:20px;color:var(--sky);flex:none}
+  .fieldwrap{position:relative}
+  input#nid{
+    width:100%;min-height:60px;padding:12px 16px 12px 52px;
+    font-family:inherit;font-size:21px;font-weight:800;letter-spacing:2.5px;text-align:center;direction:ltr;
+    color:var(--ink);background:var(--field);
+    border:1.5px solid var(--field-edge);border-radius:14px;outline:none;
+    box-shadow:inset 0 2px 6px rgba(2,105,178,.06);
+    transition:border-color .2s, box-shadow .2s;
+  }
+  input#nid::placeholder{font-size:15px;font-weight:600;letter-spacing:.4px;color:var(--ink-3)}
+  input#nid:focus{border-color:var(--sky-2);box-shadow:0 0 0 4px rgba(56,189,248,.22), inset 0 2px 6px rgba(2,105,178,.05)}
+  input#nid.err{border-color:var(--red);box-shadow:0 0 0 4px rgba(229,72,77,.16)}
+  input#nid.ok{border-color:var(--sky)}
+  .clearbtn{
+    position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:8px;
+    width:38px;height:38px;min-height:38px;border:none;border-radius:50%;cursor:pointer;
+    background:var(--seg);color:var(--ink-3);display:none;place-items:center;padding:0;
+    transition:background .2s,color .2s;
+  }
+  .clearbtn.show{display:grid}
+  .clearbtn:active{background:rgba(229,72,77,.15);color:var(--red)}
+  .clearbtn svg{width:16px;height:16px}
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(7px)}40%{transform:translateX(-7px)}60%{transform:translateX(5px)}80%{transform:translateX(-5px)}}
+  @media (prefers-reduced-motion: reduce){.shake{animation:none}}
+
+  .meter{display:flex;align-items:center;gap:12px;margin-top:14px}
+  .track{flex:1;height:9px;border-radius:99px;background:var(--seg);overflow:hidden;box-shadow:inset 0 1px 3px rgba(2,105,178,.14)}
+  .fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--sky-3),var(--sky) 60%,var(--azure));transition:width .25s ease}
+  .count{font-size:14px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;min-width:44px;text-align:center;direction:ltr}
+  .count b{color:var(--sky);font-size:16px}
+  .msg{min-height:26px;margin-top:8px;font-size:13.5px;font-weight:700;line-height:1.7;text-align:center}
+  .msg.err{color:var(--red)} .msg.ok{color:var(--sky)} .msg.hint{color:var(--ink-3)}
+
+  .go{
+    width:100%;min-height:56px;margin-top:6px;border:none;border-radius:14px;cursor:pointer;
+    font-family:inherit;font-size:17.5px;font-weight:900;color:var(--btn-ink);
+    background:linear-gradient(180deg,#38bdf8,#0284c7);
+    box-shadow:0 12px 26px rgba(2,132,199,.4), inset 0 1px 1px rgba(255,255,255,.5), inset 0 -3px 8px rgba(0,0,0,.14);
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    transition:transform .12s, filter .2s, opacity .2s;position:relative;overflow:hidden;
+  }
+  .go svg{width:22px;height:22px}
+  .go:active{transform:scale(.975)}
+  .go:disabled{opacity:.45;filter:saturate(.35);cursor:not-allowed;box-shadow:0 6px 14px rgba(2,132,199,.2)}
+  .wipe{
+    width:100%;min-height:48px;margin-top:10px;border-radius:12px;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:800;color:var(--red);
+    background:var(--seg);border:1px solid var(--field-edge);
+    display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s;
+  }
+  .wipe svg{width:18px;height:18px}
+  .wipe:active{background:rgba(229,72,77,.13)}
+
+  /* ---- steps ---- */
+  h2{margin:0 0 12px;font-size:16.5px;font-weight:900;display:flex;align-items:center;gap:8px}
+  h2 svg{width:20px;height:20px;color:var(--sky)}
+  .step{display:flex;gap:12px;padding:11px 2px;border-top:1px solid var(--field-edge)}
+  .step:first-of-type{border-top:none}
+  .sic{
+    width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.5), 0 6px 14px rgba(2,105,178,.22);
+  }
+  .sic svg{width:22px;height:22px}
+  .sic.g1{background:linear-gradient(145deg,#38bdf8,#0284c7)} .sic.g2{background:linear-gradient(145deg,#60a5fa,#2563eb)} .sic.g3{background:linear-gradient(145deg,#22d3ee,#0891b2)}
+  .step p{margin:0;font-size:14px;line-height:1.75;color:var(--ink-2)}
+  .step p b{color:var(--ink);font-weight:800;display:block;font-size:14.5px}
+
+  footer{margin-top:auto;padding:18px 14px 0;text-align:center}
+  .footcard{
+    display:inline-flex;align-items:center;gap:9px;padding:11px 22px;border-radius:999px;
+    background:var(--card);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+    border:1px solid var(--card-edge);box-shadow:var(--card-shadow);
+    font-size:14.5px;font-weight:800;color:var(--ink);
+  }
+  .footcard svg{width:18px;height:18px;color:var(--sky)}
+  .ver{margin-top:10px;font-size:11.5px;color:var(--ink-3);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+
+<div class="phone">
+
+  <header class="hero sheen">
+    <div class="appicon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.6C6.9 16.7 3.2 13.4 3.2 9.6 3.2 6.9 5.2 5 7.7 5c1.7 0 3.3.9 4.3 2.4C13 5.9 14.6 5 16.3 5c2.5 0 4.5 1.9 4.5 4.6 0 3.8-3.7 7.1-8.8 11z"/><path d="M5.5 12h3.2l1.4-2.9 2.1 5 1.5-2.1h4.8" stroke-width="1.5"/></svg>
+    </div>
+    <h1>استعلام التأمين الصحي</h1>
+    <p class="sub">طباعة استمارة حجز عيادات التأمين الصحي<br>خدمة سريعة وآمنة من هاتفك مباشرة</p>
+    <span class="badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg> يتم الاستعلام عبر خادم الحجز الرسمي</span>
+  </header>
+
+  <div class="stack">
+
+  <main class="card">
+    <label class="flabel" for="nid">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.2" cy="11" r="2.1"/><path d="M5.4 16.6c.6-1.4 1.6-2.1 2.8-2.1s2.2.7 2.8 2.1M14.5 9.5h4M14.5 13h4"/></svg>
+      الرقم القومي
+    </label>
+    <div class="fieldwrap" id="fieldwrap">
+      <input id="nid" type="text" inputmode="numeric" autocomplete="off" maxlength="14"
+             placeholder="أدخل الرقم القومي المكوّن من 14 رقمًا" aria-describedby="msg count" />
+      <button class="clearbtn" id="clearIn" type="button" aria-label="مسح الرقم">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.7 12.3a1 1 0 0 1-1.4 1.4L12 13.4l-2.3 2.3a1 1 0 1 1-1.4-1.4L10.6 12 8.3 9.7a1 1 0 1 1 1.4-1.4L12 10.6l2.3-2.3a1 1 0 1 1 1.4 1.4L13.4 12l2.3 2.3z"/></svg>
+      </button>
+    </div>
+
+    <div class="meter">
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <div class="count" id="count"><b>0</b>/14</div>
+    </div>
+    <p class="msg hint" id="msg" role="status" aria-live="polite">اكتب الرقم القومي كاملًا للمتابعة</p>
+
+    <button class="go" id="go" type="button" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8.5 11h5M11 8.5v5"/></svg>
+      استعلام وطباعة الآن
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3.5h12V9M6 18H4.5v-7h15v7H18M6 14.5h12V21H6z"/></svg>
+    </button>
+    <button class="wipe" id="wipe" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M9.5 6V4a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 4v2M6.5 6.5l1 13A1.5 1.5 0 0 0 9 21h6a1.5 1.5 0 0 0 1.5-1.5l1-13M10 10.5v6M14 10.5v6"/></svg>
+      مسح البيانات
+    </button>
+  </main>
+
+  <section class="card">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+      كيف تتم الخدمة؟
+    </h2>
+    <div class="step">
+      <div class="sic g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.2" cy="11" r="2.1"/><path d="M5.4 16.6c.6-1.4 1.6-2.1 2.8-2.1s2.2.7 2.8 2.1M14.5 9.5h4M14.5 13h4"/></svg></div>
+      <p><b>١ ـ أدخل الرقم القومي</b>اكتب الرقم المكوّن من 14 رقمًا كما هو مدوّن في بطاقة الرقم القومي.</p>
+    </div>
+    <div class="step">
+      <div class="sic g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+      <p><b>٢ ـ اضغط «استعلام وطباعة الآن»</b>سيتم التحقق من اكتمال الرقم قبل فتح صفحة الاستعلام.</p>
+    </div>
+    <div class="step">
+      <div class="sic g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3.5h12V9M6 18H4.5v-7h15v7H18M6 14.5h12V21H6z"/></svg></div>
+      <p><b>٣ ـ اطبع الاستمارة</b>تُفتح استمارة الحجز في نافذة جديدة على خادم التأمين الصحي الرسمي، ومنها تتم الطباعة.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <footer>
+    <div class="footcard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      تصميم وتنفيذ أ: محمود صديق
+    </div>
+    <div class="ver">استعلام التأمين الصحي ـ الإصدار 1.0</div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var input = document.getElementById('nid');
+  var fill  = document.getElementById('fill');
+  var count = document.getElementById('count');
+  var msg   = document.getElementById('msg');
+  var go    = document.getElementById('go');
+  var wipe  = document.getElementById('wipe');
+  var clearIn = document.getElementById('clearIn');
+  var wrap  = document.getElementById('fieldwrap');
+  var BASE  = 'https://reserv.hiocdis.org/REP_Booking.aspx?ID=';
+
+  function toLatinDigits(s){
+    return s.replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+            .replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
+  }
+  function setMsg(text, cls){
+    msg.textContent = text;
+    msg.className = 'msg ' + cls;
+  }
+  function render(){
+    var v = input.value;
+    var n = v.length;
+    fill.style.width = (n / 14 * 100) + '%';
+    count.innerHTML = '<b>' + n + '</b>/14';
+    clearIn.classList.toggle('show', n > 0);
+    input.classList.remove('err');
+    if (n === 0){
+      input.classList.remove('ok');
+      go.disabled = true;
+      setMsg('اكتب الرقم القومي كاملًا للمتابعة', 'hint');
+    } else if (n < 14){
+      input.classList.remove('ok');
+      go.disabled = true;
+      setMsg('تبقّى ' + (14 - n) + (14 - n === 1 ? ' رقم' : ' أرقام') + ' لإكمال الرقم القومي', 'hint');
+    } else {
+      input.classList.add('ok');
+      go.disabled = false;
+      setMsg('الرقم مكتمل ـ جاهز للاستعلام والطباعة', 'ok');
+    }
+  }
+  input.addEventListener('input', function(){
+    var clean = toLatinDigits(input.value).replace(/\D/g, '').slice(0, 14);
+    if (input.value !== clean) input.value = clean;
+    render();
+  });
+  input.addEventListener('paste', function(){
+    setTimeout(function(){
+      input.value = toLatinDigits(input.value).replace(/\D/g, '').slice(0, 14);
+      render();
+    }, 0);
+  });
+  function fail(text){
+    input.classList.add('err');
+    wrap.classList.remove('shake'); void wrap.offsetWidth; wrap.classList.add('shake');
+    setMsg(text, 'err');
+    input.focus();
+  }
+  go.addEventListener('click', function(){
+    var v = input.value.trim();
+    if (!/^\d{14}$/.test(v)){
+      fail(v.length === 0 ? 'من فضلك أدخل الرقم القومي أولًا' : 'الرقم القومي يجب أن يكون 14 رقمًا بالضبط');
+      return;
+    }
+    setMsg('جارٍ فتح استمارة الحجز في نافذة جديدة…', 'ok');
+    window.open(BASE + encodeURIComponent(v), '_blank', 'noopener');
+  });
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); go.click(); }
+  });
+  function clearAll(){
+    input.value = '';
+    render();
+    input.focus();
+  }
+  wipe.addEventListener('click', clearAll);
+  clearIn.addEventListener('click', clearAll);
+
+  /* dynamic sheen follows the pointer on the hero band */
+  if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.sheen').forEach(function(el){
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      });
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
